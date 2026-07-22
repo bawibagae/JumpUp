@@ -18,7 +18,7 @@ public class CorsConfig {
 
         config.addAllowedOrigin("http://127.0.0.1:5500");
         config.addAllowedOrigin("http://localhost:5500");
-        config.addAllowedOrigin("https://jumpup.onrender.com");
+        config.addAllowedOrigin("https://bawibagae.github.io");
 
         config.addAllowedHeader("*");
         config.addAllowedMethod("*");
