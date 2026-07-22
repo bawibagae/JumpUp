@@ -118,6 +118,46 @@ function reset() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const token = localStorage.getItem("token");
+
+  const loginBtn = document.querySelector(".login");
+  const signupBtn = document.querySelector(".signup");
+  const user = document.querySelector(".user");
+  const logout = document.querySelector(".logout");
+  const username = document.querySelector("#username");
+
+  if (token) {
+    // 로그인 상태
+
+    loginBtn.style.display = "none";
+    signupBtn.style.display = "none";
+
+    user.style.display = "block";
+    logout.style.display = "block";
+
+    // 저장한 아이디 표시
+    const member = JSON.parse(localStorage.getItem("member"));
+
+    if (member) {
+      username.textContent = member.username;
+    }
+  } else {
+    // 로그아웃 상태
+
+    loginBtn.style.display = "block";
+    signupBtn.style.display = "block";
+
+    user.style.display = "none";
+    logout.style.display = "none";
+  }
+
+  logout.addEventListener("click", () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("member");
+
+    location.href = "./html/signin.html";
+  });
+
   const categorySelect = document.querySelector("#categorySelect");
   const exerciseSelect = document.querySelector("#exercise-select");
 
@@ -164,21 +204,4 @@ document.addEventListener("DOMContentLoaded", () => {
       selectedCalories = 0;
     }
   });
-});
-
-const logoutBtn = document.querySelector("#logout");
-
-const token = localStorage.getItem("token");
-
-if (token) {
-  console.log("로그인 상태");
-  logoutBtn.style.display = "block";
-} else {
-  console.log("로그인 안됨");
-  logoutBtn.style.display = "none";
-}
-
-logoutBtn.addEventListener("click", () => {
-  localStorage.removeItem("token");
-  location.href = "./html/signin.html";
 });
