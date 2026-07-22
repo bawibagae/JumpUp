@@ -14,28 +14,28 @@ import org.springframework.stereotype.Service;
 
         public Member signup(Member member) {
 
-            if(memberRepository.findByUsername(member.getUsername()).isPresent()) {
+            if (memberRepository.findByUsername(member.getUsername()).isPresent()) {
                 throw new RuntimeException("아이디 중복");
             }
 
             return memberRepository.save(member);
         }
 
-        public boolean signin(Member member){
+        public Member signin(Member member) {
 
             Member findMember = memberRepository
                     .findByUsername(member.getUsername())
-                    .orElse(null);
+                    .orElseThrow(() ->
+                            new RuntimeException("로그인 실패")
+                    );
 
-            if(findMember == null){
-                return false;
+
+            if (!findMember.getPassword().equals(member.getPassword())) {
+                throw new RuntimeException("로그인 실패");
             }
 
-            if(!findMember.getPassword().equals(member.getPassword())){
-                return false;
-            }
 
-            return true;
+            return findMember;
         }
     }
 

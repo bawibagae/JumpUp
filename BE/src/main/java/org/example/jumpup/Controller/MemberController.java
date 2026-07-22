@@ -1,5 +1,6 @@
 package org.example.jumpup.Controller;
 
+import org.example.jumpup.Dto.LoginResponse;
 import lombok.RequiredArgsConstructor;
 import org.example.jumpup.Entity.Member;
 import org.example.jumpup.Service.MemberService;
@@ -25,13 +26,17 @@ public class MemberController {
     }
 
     @PostMapping("/login")
-    public String signin(@RequestBody Member member){
+    public LoginResponse signin(@RequestBody Member member){
 
-        boolean result = memberService.signin(member);
+        Member loginMember = memberService.signin(member);
 
-        if (result){
-            return jwtUtil.createToken(member.getUsername());
-        }
-        throw new RuntimeException("로그인 실패");
+        String token = jwtUtil.createToken(
+                loginMember.getUsername()
+        );
+
+        return new LoginResponse(
+                token,
+                loginMember.getUsername()
+        );
     }
 }

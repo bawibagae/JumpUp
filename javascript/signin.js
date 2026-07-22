@@ -15,13 +15,20 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     Login(idValue, pwValue)
-      .then((token) => {
-        if (!token) {
+      .then((data) => {
+        if (!data) {
           showError("아이디 또는 비밀번호가 올바르지 않습니다.");
           return;
         }
 
-        localStorage.setItem("token", token);
+        localStorage.setItem("token", data.token);
+
+        localStorage.setItem(
+          "member",
+          JSON.stringify({
+            username: data.username,
+          }),
+        );
 
         alert("로그인 성공");
 
@@ -46,6 +53,7 @@ function Login(id, pw) {
       password: pw,
     })
     .then((response) => {
+      console.log(response.data);
       return response.data;
     })
     .catch((err) => {

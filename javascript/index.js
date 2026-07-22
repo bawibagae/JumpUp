@@ -151,12 +151,14 @@ document.addEventListener("DOMContentLoaded", () => {
     logout.style.display = "none";
   }
 
-  logout.addEventListener("click", () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("member");
+  if (logout) {
+    logout.addEventListener("click", () => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("member");
 
-    location.href = "./html/signin.html";
-  });
+      location.href = "./html/signin.html";
+    });
+  }
 
   const categorySelect = document.querySelector("#categorySelect");
   const exerciseSelect = document.querySelector("#exercise-select");
