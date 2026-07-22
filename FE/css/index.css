@@ -1,0 +1,130 @@
+body {
+  background-color: black;
+}
+a {
+  text-decoration: none;
+  color: white;
+}
+header {
+  background-color: rgb(49, 49, 49);
+}
+.menu {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  justify-content: center;
+}
+.menu li {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.menu li:not(:last-child) {
+  border-right: 1px solid white;
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 50px;
+}
+.menu li:not(:first-child) a:hover {
+  color: #00ffbf;
+}
+nav {
+  display: flex;
+}
+.today-machine {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-items: center;
+  align-items: center;
+  background-color: #d9d9d9;
+  border-radius: 20px;
+}
+.machine {
+  width: 200px;
+  height: 200px;
+}
+.time {
+  flex: 1;
+  background-color: #d9d9d9;
+  border-radius: 20px;
+}
+circle {
+  fill: none;
+  stroke-width: 10;
+}
+
+.background {
+  stroke: #ddd;
+}
+
+.progress {
+  stroke: orange;
+  stroke-dasharray: 502;
+  stroke-dashoffset: 0;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+#time {
+  color: white;
+}
+.timer span,
+.timeinput,
+.set {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+}
+.mode,
+.select {
+  text-align: center;
+}
+.alert {
+  text-align: center;
+  color: rgba(48, 48, 48, 0.5);
+}
+.mode button {
+  margin: 10px 50px 0 50px;
+}
+.set button {
+  margin: 0 30px 0 30px;
+}
+.banner img {
+  object-fit: cover;
+  width: 100%;
+  height: 250px;
+  border-radius: 20px;
+}
+
+@media (max-width: 430px) {
+  header {
+    position: fixed;
+    width: 400px;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .today-machine,
+  .time {
+    width: 100%;
+  }
+  .menu li {
+    font-size: 8px;
+  }
+
+  .menu h1 {
+    font-size: 20px;
+  }
+
+  .menu a {
+    width: auto;
+    height: 40px;
+  }
+}

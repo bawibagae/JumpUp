@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/signin.css" />
+    <link rel="stylesheet" href="../css/global.css" />
+  </head>
+  <body>
+    <form id="loginForm">
+      <div class="form-head">
+        <h1>로그인</h1>
+        <div class="userid">
+          <label for="username">아이디 : </label>
+          <input
+            type="text"
+            placeholder="아이디를 입력하세요"
+            id="username"
+            name="id"
+            required
+          />
+        </div>
+        <div class="userpw">
+          <label for="pw">비밀번호:</label>
+          <input
+            type="password"
+            placeholder="비밀번호를 입력하세요"
+            id="pw"
+            name="pw"
+            required
+          />
+        </div>
+      </div>
+      <p
+        id="errorMsg"
+        style="color: red; display: none; font-size: 14px; margin-top: 10px"
+      ></p>
+      <div class="form-body">
+        <button type="submit" id="submitBtn">로그인하기</button>
+        <li>
+          계정이 없으신가요?<a href="signup.html" class="join">하러가기</a>
+        </li>
+      </div>
+    </form>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="../javascript/signin.js"></script>
+</html>

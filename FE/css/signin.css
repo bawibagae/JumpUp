@@ -1,0 +1,73 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  border: 1px solid white;
+  border-radius: 20px;
+  width: 500px;
+  height: 1000px;
+  background-color: white;
+  color: black;
+}
+.form-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 50px;
+}
+.form-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.form-body button {
+  width: 100%;
+  height: 50px;
+  background: none;
+  cursor: pointer;
+  margin: 10%;
+}
+.form-body button:hover {
+  background-color: #00fbff;
+  border: #00fbff;
+}
+.form-body li,
+.join {
+  color: rgb(108, 108, 108);
+}
+.join:hover {
+  color: rgba(108, 108, 108, 0.3);
+}
+.userid,
+.userpw {
+  width: 100%;
+  padding: 15px;
+}
+.userid input,
+.userpw input {
+  width: 100%;
+  height: 50px;
+  font-size: 20px;
+  padding: 0 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+@media (max-width: 431px) {
+  .form {
+    width: 100%;
+    height: 100%;
+  }
+}

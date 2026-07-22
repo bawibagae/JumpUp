@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/timer.css">
+    
+</head>
+<body>
+    <header>
+      <div class="menu">
+        <li style="flex: 5">
+          <a href="../index.html"><h1>HelMachine</h1></a>
+        </li>
+        <li><a href="../index.html">홈</a></li>
+        <li><a href="./machine.html">기구</a></li>
+        <li><a href="./timer.html">타이머</a></li>
+        <li class="login"><a href="./signin.html">로그인</a></li>
+        <li class="signup"><a href="./signup.html">회원가입</a></li>
+        <button id="logout">로그아웃</button>
+      </div>
+    </header>
+
+    <div class="time">
+        <div class="head">
+          <div class="mode">
+            <button onclick="setMode('stopwatch')">스톱워치</button>
+            <button onclick="setMode('timer')">타이머</button>
+          </div>
+          <div class="select">
+            <li>
+              <label for="categorySelect">카테고리 선택:</label>
+              <select id="categorySelect">
+                <option value="">-- 카테고리 선택 --</option>
+              </select>
+            </li>
+            <li>
+              <label for="exercise-select">운동 선택:</label>
+              <select id="exercise-select">
+                <option value="">-- 운동을 선택하세요 --</option>
+              </select>
+            </li>
+          </div>
+          <div class="cal">
+            <h3>현재 소모 칼로리: <span id="burned-cal">0.000</span> kcal</h3>
+          </div>
+            </div>
+        <div class="timer">
+          <span>
+            <svg  viewBox="0 0 200 200">
+              <circle
+                class="background"
+                cx="100"
+                cy="100"
+                r="80"
+                stroke="#ddd"
+                stroke-width="10"
+                fill="none"
+              />
+              <text
+                id="time"
+                x="100"
+                y="110"
+                text-anchor="middle"
+                font-size="40"
+                fill="white"
+              >
+                0
+              </text>
+              <circle
+                class="progress"
+                cx="100"
+                cy="100"
+                r="80"
+                stroke="orange"
+                stroke-width="10"
+                fill="none"
+              />
+            </svg>
+          </span>
+          <div class="alert">
+            <i>단. 성인 70kg기준입니다</i>
+          </div>
+          <div class="bottom">
+              <div class="timeinput">
+                <input id="inputTime" type="number" placeholder="초 입력" />
+              </div>
+              <div class="set">
+                <button id="startBtn" onclick="toggleStart()">시작</button>
+                <button onclick="reset()">초기화</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+</body>
+<script src="../javascript/timer.js"></script>
+</html>

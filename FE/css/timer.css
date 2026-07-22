@@ -1,0 +1,85 @@
+circle {
+  fill: none;
+  stroke-width: 10;
+}
+
+.background {
+  stroke: #ddd;
+}
+
+.progress {
+  stroke: orange;
+  stroke-dasharray: 502;
+  stroke-dashoffset: 0;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+#time {
+  color: white;
+}
+span,
+.timeinput,
+.set {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+}
+.mode,
+.select,
+.cal {
+  text-align: center;
+}
+.alert {
+  text-align: center;
+  color: rgba(48, 48, 48, 0.5);
+}
+.mode button {
+  margin: 10px 50px 0 50px;
+}
+.set button {
+  margin: 0 30px 0 30px;
+}
+.time {
+  width: 100%;
+  min-height: 100%;
+}
+
+.timer {
+  width: 100%;
+}
+
+.timer svg {
+  width: 300px;
+  height: 300px;
+}
+@media (max-width: 431px) {
+  .time {
+    width: 100%;
+  }
+
+  .timer svg {
+    width: 250px;
+    height: 250px;
+  }
+
+  .mode button {
+    margin: 10px 20px;
+  }
+
+  .set button {
+    margin: 0 15px;
+  }
+  .menu li {
+    font-size: 10px;
+  }
+
+  .menu h1 {
+    font-size: 20px;
+  }
+
+  .menu a {
+    width: auto;
+    height: 40px;
+  }
+}

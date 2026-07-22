@@ -1,0 +1,39 @@
+body {
+  background-color: black;
+  color: white;
+}
+a {
+  text-decoration: none;
+  color: white;
+}
+li {
+  list-style: none;
+}
+header {
+  background-color: rgb(49, 49, 49);
+}
+.menu {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.menu li {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.menu li:not(:last-child) {
+  border-right: 1px solid white;
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 50px;
+}
+.menu li:not(:first-child) a:hover {
+  color: #00ffbf;
+}
