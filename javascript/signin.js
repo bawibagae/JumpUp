@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function Login(id, pw) {
   return axios
-    .post("http://localhost:8080/member/login", {
+    .post("https://jumpup.onrender.com/member/login", {
       username: id,
       password: pw,
     })

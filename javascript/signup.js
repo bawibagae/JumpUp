@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function Signup(data) {
   return axios
-    .post("http://localhost:8080/member/register", data)
+    .post("https://jumpup.onrender.com/member/register", data)
     .then((res) => res.data)
     .catch((err) => {
       console.log(err);
